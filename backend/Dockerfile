@@ -1,5 +1,5 @@
 # FastAPI backend image.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 # uv installs the exact versions pinned in uv.lock.
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /bin/uv

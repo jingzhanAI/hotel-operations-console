@@ -1,0 +1,68 @@
+// Development container for GitHub Codespaces (and VS Code "Reopen in Container").
+// Toolchain matches the project pins: Python 3.12 (.python-version), Node 24 (.nvmrc),
+// uv 0.13.10 (CI), Docker + Compose v2 for the existing docker-compose.yml.
+// Docker Compose is NOT started automatically; see README "GitHub Codespaces".
+{
+  "name": "Hotel Operations Console",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.12-bookworm",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "24"
+    },
+    // Runs a separate Docker engine inside the codespace, so `docker compose`
+    // works exactly as on a laptop. Its volumes (PostgreSQL data) live on the
+    // codespace disk and survive stop/start.
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+
+  // Codespaces machine size. Docker image builds are slow below 4 cores.
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+
+  "containerEnv": {
+    // Vite dev server port inside the codespace. 8080 stays free for the
+    // Docker Compose frontend, so both modes can run side by side.
+    "DEV_SERVER_PORT": "5173"
+  },
+
+  "forwardPorts": [8080, 5173, 8000],
+  "portsAttributes": {
+    "8080": { "label": "Console (Docker Compose)", "onAutoForward": "notify" },
+    "5173": { "label": "Console (Vite dev, hot reload)", "onAutoForward": "notify" },
+    "8000": { "label": "API + /docs", "onAutoForward": "silent" },
+    "5432": { "label": "PostgreSQL (internal)", "onAutoForward": "ignore" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+
+  // One-time setup when the codespace is created: .env with generated secrets,
+  // uv, and locked dependencies. Nothing is started.
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "editorconfig.editorconfig",
+        "ms-python.python",
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/backend/.venv/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.cwd": "${containerWorkspaceFolder}/backend",
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  },
+
+  "remoteUser": "vscode"
+}

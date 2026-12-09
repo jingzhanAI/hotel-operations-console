@@ -1,0 +1,10 @@
+# Development override: publish PostgreSQL to this machine only, so a backend
+# running outside Docker (uvicorn --reload) can reach it on localhost:5432.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+#
+# The base docker-compose.yml (used for the full stack) is unchanged.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"

@@ -101,8 +101,8 @@ To run the console on your own hotel's records instead, follow
 
 **Highlights**
 
-- Migration from a vendor platform (Palantir Foundry OSDK) to React + FastAPI + PostgreSQL,
-  with business rules moved server-side and covered by tests
+- Built on an open stack (React + FastAPI + PostgreSQL), with business rules kept server-side
+  and covered by tests
 - JWT sessions in httpOnly cookies, Argon2 password hashing, role-based access enforced by the API
 - Docker Compose stack with health-ordered startup; GitHub Codespaces dev container
 - CI: gitleaks secret scan, migrations up/down/up on real PostgreSQL, frontend checks,

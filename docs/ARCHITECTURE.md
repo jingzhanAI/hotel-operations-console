@@ -121,8 +121,9 @@ What had to change for Codespaces, and why so little:
 
 ## 6. Repository history and publication
 
-- The application was exported from a Palantir Foundry Developer Console repository.
-  The original history (local branches `standalone` and `master`, tag `0.0.1`) contains
+- An earlier prototype of the application was exported from a Palantir Foundry Developer
+  Console repository; this project is its redesigned and recoded successor.
+  The prototype's history (local branches `standalone` and `master`, tag `0.0.1`) contains
   Foundry identifiers and is kept **locally only**.
 - The published history starts from a clean commit with no Foundry configuration,
   identifiers, or credentials. CI scans every push with gitleaks.

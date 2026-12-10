@@ -6,9 +6,23 @@ A read-only operations workspace for hotel staff: occupancy, arrivals, departure
 board, and housekeeping tasks, with role-based access.
 React + TypeScript frontend, FastAPI + PostgreSQL backend, packaged with Docker Compose.
 
-The project began as an app built on Palantir Foundry (OSDK + Ontology) and was migrated
-to this standalone stack; the interface was then rewritten from its functional
-specification. Product rules: [docs/PRODUCT.md](docs/PRODUCT.md).
+This is an original project inspired by the Ontology example in
+[How an FDE Uses AI FDE: AIP Skills](https://www.youtube.com/watch?v=ws-DrKV5YBE), but
+redesigned, recoded, and rebuilt with newly created data:
+
+- **Redesigned:** the interface was designed from a functional specification, with its own
+  layout, design tokens, and role-based views. Product rules: [docs/PRODUCT.md](docs/PRODUCT.md).
+- **Recoded:** the application runs on an open stack (React + TypeScript, FastAPI,
+  PostgreSQL, Docker Compose) instead of Palantir Foundry. Foundry-specific code was removed;
+  the few files that remain from Palantir's Apache-2.0 template are listed in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Recreated data:** every record is newly generated synthetic data
+  (`backend/app/seed.py`, see [docs/DATA.md](docs/DATA.md)). No source-platform datasets are
+  included.
+
+This project is not affiliated with, endorsed by, or sponsored by Palantir. "Palantir",
+"Foundry", "AIP", and "Ontology" are trademarks or product names of their owners and are used
+only to describe the project's inspiration.
 
 ## Introduction
 
@@ -87,8 +101,8 @@ To run the console on your own hotel's records instead, follow
 
 **Highlights**
 
-- Migration from a vendor platform (Palantir Foundry OSDK) to React + FastAPI + PostgreSQL,
-  with business rules moved server-side and covered by tests
+- Built on an open stack (React + FastAPI + PostgreSQL), with business rules kept server-side
+  and covered by tests
 - JWT sessions in httpOnly cookies, Argon2 password hashing, role-based access enforced by the API
 - Docker Compose stack with health-ordered startup; GitHub Codespaces dev container
 - CI: gitleaks secret scan, migrations up/down/up on real PostgreSQL, frontend checks,

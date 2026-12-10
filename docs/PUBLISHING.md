@@ -6,8 +6,9 @@ generic; adapt the names.
 
 ## 1. Why isolate history
 
-The application began as an export from a Palantir Foundry Developer Console
-repository. Deleting sensitive files in a new commit is not enough: every earlier
+An earlier prototype of this application was an export from a Palantir Foundry
+Developer Console repository; the published project is its redesigned, recoded rebuild.
+Deleting sensitive files in a new commit is not enough: every earlier
 commit still contains them, and anyone with the history can read them. The original
 history contained platform hostnames, OAuth client and resource identifiers, and
 commits authored with an institutional email address.

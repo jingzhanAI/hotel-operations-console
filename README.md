@@ -10,6 +10,24 @@ The project began as an app built on Palantir Foundry (OSDK + Ontology) and was 
 to this standalone stack; the interface was then rewritten from its functional
 specification. Product rules: [docs/PRODUCT.md](docs/PRODUCT.md).
 
+> **Inspiration and originality.** This project was inspired by the Palantir example shown in
+> [How an FDE Uses AI FDE: AIP Skills](https://www.youtube.com/watch?v=ws-DrKV5YBE), and is
+> an independent re-creation rather than a copy:
+>
+> - **Redesigned:** the interface was rewritten from a functional specification, with its own
+>   layout, design tokens, and role-based views.
+> - **Recoded:** the application runs on an open stack (React + TypeScript, FastAPI,
+>   PostgreSQL, Docker Compose) instead of Foundry. Foundry-specific code was removed; the few
+>   files that remain from Palantir's Apache-2.0 template are listed in
+>   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+> - **Recreated data:** every record is newly generated synthetic data
+>   (`backend/app/seed.py`, see [docs/DATA.md](docs/DATA.md)). No source-platform datasets are
+>   included.
+>
+> This project is not affiliated with, endorsed by, or sponsored by Palantir. "Palantir",
+> "Foundry", and "AIP" are trademarks of their owners and are used only to describe the
+> project's origin.
+
 ## Introduction
 
 Hotel staff need quick answers to four questions: how full is the hotel, who is arriving, who
